@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="DataMak Technologies - Premium computers, laptops, printers, networking and ICT accessories in Lesotho">
+    <title>DataMak Technologies | Home Storefront</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/home-catalog.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body class="catalog-home-page">
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active-nav"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-search nav-search-home">
+                    <div class="nav-search-shell">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search products, categories, or keywords..." class="search-input">
+                        <button id="headerSearchBtnVisual" class="nav-search-submit" type="button" aria-label="Search">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <div id="searchSuggestions" class="search-suggestions"></div>
+                    </div>
+                </li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userNameDisplay">Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog-hero-strip">
+            <div class="container">
+                <div class="catalog-hero-panel">
+                    <div class="catalog-hero-copy">
+                        <span class="catalog-eyebrow"><i class="fas fa-bolt"></i> Fresh arrivals and weekly deals</span>
+                        <h1 class="catalog-hero-art" aria-label="Shop trusted tech, latest arrivals, and discount picks from one storefront.">
+                            <img src="images/home-hero-collage.png" alt="DataMak product collage featuring laptops, desktops, printers, networking devices, storage, and accessories">
+                        </h1>
+                        <p>Browse laptops, desktops, printers, networking equipment, and ICT accessories with quick search, filters, and fast add-to-cart actions.</p>
+                        <div class="catalog-hero-actions">
+                            <a href="products.html" class="btn-primary"><i class="fas fa-store"></i> Open Full Shop</a>
+                            <a href="hosting.html" class="btn-secondary"><i class="fas fa-server"></i> Hosting Plans</a>
+                        </div>
+                        <div class="catalog-hero-promo">
+                            <img src="images/computers/Dell XPS 15 OLED.jpg" alt="Featured DataMak laptop promotion">
+                            <div class="catalog-hero-promo-copy">
+                                <span>Workstation spotlight</span>
+                                <strong>Premium performance laptops for creators and teams</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <section class="catalog-showcase" aria-label="Featured product showcase">
+                        <div class="catalog-showcase-header">
+                            <div>
+                                <p class="catalog-showcase-kicker">Product spotlight</p>
+                                <h2>New, featured, and discounted</h2>
+                            </div>
+                            <div class="catalog-showcase-controls">
+                                <button type="button" class="catalog-showcase-btn" id="showcasePrev" aria-label="Previous product">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button type="button" class="catalog-showcase-btn" id="showcaseNext" aria-label="Next product">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="homepageShowcase" class="catalog-showcase-stage">
+                            <div class="catalog-showcase-loading">
+                                <i class="fas fa-spinner fa-pulse"></i>
+                                <span>Loading spotlight products...</span>
+                            </div>
+                        </div>
+                        <div id="showcaseDots" class="catalog-showcase-dots" aria-label="Showcase navigation"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section catalog-home-section">
+            <div class="container">
+                <div class="products-layout catalog-layout">
+                    <aside class="filters-sidebar catalog-sidebar">
+                        <div class="catalog-filter-card">
+                            <h3><i class="fas fa-layer-group"></i> Categories</h3>
+                            <div class="catalog-category-list">
+                                <button class="catalog-category-btn active" type="button" data-category="All">
+                                    <span><i class="fas fa-border-all"></i> All Categories</span>
+                                    <strong>All</strong>
+                                </button>
+                                <button class="catalog-category-btn" type="button" data-category="Laptops">
+                                    <span><i class="fas fa-laptop"></i> Laptops</span>
+                                    <strong>7</strong>
+                                </button>
+                                <button class="catalog-category-btn" type="button" data-category="Computers">
+                                    <span><i class="fas fa-desktop"></i> Computers</span>
+                                    <strong>3</strong>
+                                </button>
+                                <button class="catalog-category-btn" type="button" data-category="Printers">
+                                    <span><i class="fas fa-print"></i> Printers</span>
+                                    <strong>1</strong>
+                                </button>
+                                <button class="catalog-category-btn" type="button" data-category="Networking Equipment">
+                                    <span><i class="fas fa-network-wired"></i> Networking</span>
+                                    <strong>3</strong>
+                                </button>
+                                <button class="catalog-category-btn" type="button" data-category="ICT Accessories">
+                                    <span><i class="fas fa-keyboard"></i> Accessories</span>
+                                    <strong>4</strong>
+                                </button>
+                            </div>
+                            <select id="categoryFilter" class="catalog-hidden-select">
+                                <option value="All">All Categories</option>
+                                <option value="Laptops">Laptops</option>
+                                <option value="Computers">Computers</option>
+                                <option value="Printers">Printers</option>
+                                <option value="Networking Equipment">Networking Equipment</option>
+                                <option value="ICT Accessories">ICT Accessories</option>
+                            </select>
+                        </div>
+
+                        <div class="catalog-filter-card">
+                            <h3><i class="fas fa-sliders-h"></i> Price Range</h3>
+                            <div class="catalog-price-grid">
+                                <input type="number" id="minPrice" placeholder="Min (M)" class="price-input">
+                                <input type="number" id="maxPrice" placeholder="Max (M)" class="price-input">
+                            </div>
+                        </div>
+
+                        <div class="catalog-filter-card">
+                            <h3><i class="fas fa-check-circle"></i> Availability</h3>
+                            <label class="checkbox-label catalog-toggle">
+                                <input type="checkbox" id="inStockOnly">
+                                <span>Show in-stock items only</span>
+                            </label>
+                        </div>
+
+                        <div class="catalog-filter-card" id="searchHistoryCard">
+                            <h3><i class="fas fa-history"></i> Recent Searches</h3>
+                            <div id="searchHistory" class="search-history"></div>
+                        </div>
+
+                        <div class="catalog-filter-card">
+                            <div class="catalog-filter-actions">
+                                <button id="searchBtn" class="btn-primary btn-block"><i class="fas fa-search"></i> Search Products</button>
+                                <button id="resetFiltersBtn" class="btn-outline btn-block"><i class="fas fa-rotate-left"></i> Clear Filters</button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <main class="products-main catalog-main">
+                        <div class="catalog-quick-strip" aria-label="Browse by category">
+                            <button class="catalog-quick-card active" type="button" data-category="All">
+                                <i class="fas fa-border-all"></i>
+                                <span>All Categories</span>
+                                <strong>18 Products</strong>
+                            </button>
+                            <button class="catalog-quick-card" type="button" data-category="Laptops">
+                                <i class="fas fa-laptop"></i>
+                                <span>Laptops</span>
+                                <strong>7 Products</strong>
+                            </button>
+                            <button class="catalog-quick-card" type="button" data-category="Computers">
+                                <i class="fas fa-computer"></i>
+                                <span>Computers</span>
+                                <strong>3 Products</strong>
+                            </button>
+                            <button class="catalog-quick-card" type="button" data-category="Printers">
+                                <i class="fas fa-print"></i>
+                                <span>Printers</span>
+                                <strong>1 Product</strong>
+                            </button>
+                            <button class="catalog-quick-card" type="button" data-category="Networking Equipment">
+                                <i class="fas fa-wifi"></i>
+                                <span>Networking</span>
+                                <strong>3 Products</strong>
+                            </button>
+                            <button class="catalog-quick-card" type="button" data-category="ICT Accessories">
+                                <i class="fas fa-headphones"></i>
+                                <span>Accessories</span>
+                                <strong>4 Products</strong>
+                            </button>
+                        </div>
+
+                        <div class="catalog-toolbar">
+                            <div class="catalog-toolbar-copy">
+                                <h2>All Products</h2>
+                                <p>Everything in the current storefront, from premium laptops to business networking gear.</p>
+                            </div>
+                            <div class="catalog-toolbar-actions">
+                                <select id="sortSelect" class="filter-select catalog-sort">
+                                    <option value="relevance">Sort by: Popular</option>
+                                    <option value="price_asc">Price: Low to High</option>
+                                    <option value="price_desc">Price: High to Low</option>
+                                    <option value="name_asc">Name: A to Z</option>
+                                    <option value="newest">Newest First</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="resultsInfo" class="catalog-summary"></div>
+
+                        <div id="searchResults" class="products-grid catalog-grid">
+                            <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading products...</div>
+                        </div>
+
+                        <div id="pagination" class="pagination-container"></div>
+                    </main>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Warranty</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 8am - 5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies - All prices in <strong>Lesotho Loti (M)</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/products.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/homepage.js"></script>
+
+    <script type="module">
+        import { initUI, updateCartBadge } from './js/ui.js';
+        import { onAuthStateChange } from './js/auth.js';
+        import { initHomepageShowcase } from './js/homepage.js';
+        import { initSearchPage, performSearchAndRender } from './js/search.js';
+
+        initUI();
+        await initHomepageShowcase();
+        await initSearchPage();
+
+        const categoryButtons = document.querySelectorAll('.catalog-category-btn, .catalog-quick-card');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const visualSearchBtn = document.getElementById('headerSearchBtnVisual');
+
+        const syncCategoryButtons = () => {
+            categoryButtons.forEach((button) => {
+                button.classList.toggle('active', button.dataset.category === categoryFilter.value);
+            });
+        };
+
+        categoryButtons.forEach((button) => {
+            button.addEventListener('click', async () => {
+                categoryFilter.value = button.dataset.category;
+                syncCategoryButtons();
+                await performSearchAndRender();
+            });
+        });
+
+        if (visualSearchBtn) {
+            visualSearchBtn.addEventListener('click', () => {
+                document.getElementById('searchBtn')?.click();
+            });
+        }
+
+        categoryFilter?.addEventListener('change', syncCategoryButtons);
+        syncCategoryButtons();
+
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+
+        updateCartBadge();
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop Computers, Laptops, Printers, Networking Equipment & ICT Accessories in Lesotho">
+    <title>Products | DataMak Technologies - ICT Shop in Lesotho</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+
+    <!-- Navigation (same as index.html) -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html" class="active-nav"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart 
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i> 
+                            <span id="userNameDisplay">Account</span> 
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-store"></i> Shop Our Products</h1>
+            <p>Discover the best computers, laptops, printers, networking equipment and ICT accessories in Lesotho</p>
+        </div>
+    </section>
+
+    <!-- Products Section with Filters -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-layout">
+                
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-card">
+                        <h3><i class="fas fa-search"></i> Search</h3>
+                        <div class="search-input-wrapper">
+                            <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                            <div id="searchSuggestions" class="search-suggestions"></div>
+                        </div>
+                    </div>
+
+                    <div class="filter-card">
+                        <h3><i class="fas fa-filter"></i> Categories</h3>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="All">All Categories</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Laptops">Laptops</option>
+                            <option value="Printers">Printers</option>
+                            <option value="Networking Equipment">Networking Equipment</option>
+                            <option value="ICT Accessories">ICT Accessories</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-card">
+                        <h3><i class="fas fa-tag"></i> Price Range</h3>
+                        <div class="price-range">
+                            <input type="number" id="minPrice" placeholder="Min (M)" class="price-input">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="Max (M)" class="price-input">
+                        </div>
+                    </div>
+
+                    <div class="filter-card">
+                        <h3><i class="fas fa-sort"></i> Sort By</h3>
+                        <select id="sortSelect" class="filter-select">
+                            <option value="relevance">Relevance</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="name_asc">Name: A to Z</option>
+                            <option value="name_desc">Name: Z to A</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-card">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="inStockOnly">
+                            <span><i class="fas fa-check-circle"></i> In Stock Only</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="searchBtn" class="btn-primary btn-block"><i class="fas fa-search"></i> Apply Filters</button>
+                        <button id="resetFiltersBtn" class="btn-outline btn-block"><i class="fas fa-undo-alt"></i> Reset</button>
+                    </div>
+
+                    <!-- Search History -->
+                    <div class="filter-card" id="searchHistoryCard">
+                        <h3><i class="fas fa-history"></i> Recent Searches</h3>
+                        <div id="searchHistory" class="search-history"></div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="products-main">
+                    <div class="products-header">
+                        <div id="resultsInfo" class="results-info"></div>
+                    </div>
+
+                    <div id="searchResults" class="products-grid">
+                        <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading products...</div>
+                    </div>
+
+                    <div id="pagination" class="pagination-container"></div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Warranty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 8am - 5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies — All prices in <strong>Lesotho Loti (M)</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/products.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module" src="js/search.js"></script>
+
+    <script type="module">
+        import { initUI } from './js/ui.js';
+        import { initSearchPage } from './js/search.js';
+        import { onAuthStateChange } from './js/auth.js';
+        import { updateCartBadge } from './js/ui.js';
+        
+        // Initialize UI
+        initUI();
+        
+        // Initialize search page
+        await initSearchPage();
+        
+        // Update cart badge on auth change
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>

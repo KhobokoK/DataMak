@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Web Hosting, VPS Hosting, Business Hosting, and Domain Registration in Lesotho">
+    <title>Hosting Services | DataMak Technologies - Lesotho</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html" class="active-nav"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart 
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i> 
+                            <span id="userNameDisplay">Account</span> 
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-cloud-upload-alt"></i> Web Hosting & Domains</h1>
+            <p>Fast, secure, and reliable hosting solutions for businesses in Lesotho</p>
+        </div>
+    </section>
+
+    <!-- Hosting Plans Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your <span class="gradient-text">Hosting Plan</span></h2>
+                <p>Scalable solutions for every need and budget</p>
+            </div>
+            <div id="hostingPlansGrid" class="hosting-plans-grid">
+                <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading hosting plans...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Search Section -->
+    <section class="domain-section">
+        <div class="container">
+            <div class="domain-card glass">
+                <h2><i class="fas fa-globe"></i> Find Your Perfect Domain</h2>
+                <p>Search for available domain names for your business or personal website</p>
+                <div class="domain-search">
+                    <input type="text" id="domainSearch" placeholder="Enter your desired domain name (e.g., mybusiness)">
+                    <button id="searchDomainBtn" class="btn-primary">Search Domain</button>
+                </div>
+                <div class="domain-extensions">
+                    <span>.com</span>
+                    <span>.co.ls</span>
+                    <span>.org</span>
+                    <span>.net</span>
+                    <span>.co.za</span>
+                    <span>.online</span>
+                    <span>.store</span>
+                    <span>.tech</span>
+                </div>
+                <div id="domainResult" class="domain-result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Pricing -->
+    <section class="domain-pricing">
+        <div class="container">
+            <h3 class="text-center">Domain Registration Prices</h3>
+            <div class="domain-pricing-grid">
+                <div class="pricing-card">
+                    <i class="fas fa-globe"></i>
+                    <h4>.com</h4>
+                    <p class="price">M 150<span>/year</span></p>
+                </div>
+                <div class="pricing-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>.co.ls</h4>
+                    <p class="price">M 250<span>/year</span></p>
+                </div>
+                <div class="pricing-card">
+                    <i class="fas fa-building"></i>
+                    <h4>.org</h4>
+                    <p class="price">M 120<span>/year</span></p>
+                </div>
+                <div class="pricing-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h4>.net</h4>
+                    <p class="price">M 120<span>/year</span></p>
+                </div>
+                <div class="pricing-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h4>.store</h4>
+                    <p class="price">M 180<span>/year</span></p>
+                </div>
+                <div class="pricing-card">
+                    <i class="fas fa-microchip"></i>
+                    <h4>.tech</h4>
+                    <p class="price">M 160<span>/year</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Compare <span class="gradient-text">Features</span></h2>
+                <p>Find the perfect plan for your needs</p>
+            </div>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Shared Hosting</th>
+                            <th>Business Hosting</th>
+                            <th>Cloud Hosting</th>
+                            <th>VPS Hosting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Storage</td><td>50 GB</td><td>100 GB</td><td>200 GB</td><td>400 GB SSD</td></tr>
+                        <tr><td>Bandwidth</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>10 TB</td></tr>
+                        <tr><td>Domains Allowed</td><td>1</td><td>5</td><td>10</td><td>Unlimited</td></tr>
+                        <tr><td>Email Accounts</td><td>5</td><td>25</td><td>50</td><td>Unlimited</td></tr>
+                        <tr><td>SSL Certificate</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+                        <tr><td>Daily Backups</td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td></tr>
+                        <tr><td>24/7 Support</td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Money-Back Guarantee</td><td>30 days</td><td>30 days</td><td>30 days</td><td>30 days</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosting FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hosting <span class="gradient-text">FAQ</span></h2>
+                <p>Common questions about our hosting services</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>What is the uptime guarantee?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We guarantee 99.9% uptime for all our hosting plans. If we fall below this, you're eligible for service credits.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>Can I upgrade my plan later?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! You can upgrade your hosting plan at any time. We'll prorate the remaining time on your current plan.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>Do you offer website migration?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer free website migration for all Business and Cloud hosting plans.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>What control panel do you use?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use cPanel for shared and business hosting, and provide full root access for VPS hosting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card glass-dark">
+                <h2>Ready to Get Started?</h2>
+                <p>Join thousands of satisfied customers hosting their websites with DataMak Technologies</p>
+                <div class="cta-buttons">
+                    <a href="products.html" class="btn-primary"><i class="fas fa-shopping-cart"></i> Order Hosting</a>
+                    <a href="contact.html" class="btn-secondary"><i class="fas fa-headset"></i> Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Warranty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 8am - 5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies — All prices in <strong>Lesotho Loti (M)</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Hosting Page Styles -->
+    <style>
+        .hosting-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .domain-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .domain-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .domain-card h2 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .domain-card p {
+            color: var(--light-gray);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .domain-search {
+            display: flex;
+            gap: var(--spacing-sm);
+            max-width: 500px;
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .domain-search input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+
+        .domain-extensions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .domain-extensions span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .domain-result {
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            color: white;
+        }
+
+        .domain-pricing {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-light);
+        }
+
+        .domain-pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .pricing-card {
+            background: white;
+            text-align: center;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            transition: var(--transition-normal);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-card i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .pricing-card h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .pricing-card .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .pricing-card .price span {
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: var(--gray);
+        }
+
+        .comparison-section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .comparison-table td i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        .faq-section {
+            background: var(--bg-light);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: var(--spacing-md);
+            cursor: pointer;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
+            color: var(--gray);
+            border-top: 1px solid var(--bg-light);
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .cta-section {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .cta-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+        }
+
+        .cta-card h2 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .cta-card p {
+            color: var(--light-gray);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+        }
+
+        @media (max-width: 992px) {
+            .domain-pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .domain-search {
+                flex-direction: column;
+            }
+            
+            .domain-pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: var(--spacing-sm);
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/products.js"></script>
+
+    <script type="module">
+        import { initUI, showToast } from './js/ui.js';
+        import { onAuthStateChange } from './js/auth.js';
+        import { updateCartBadge } from './js/ui.js';
+        import { loadHostingPlans, renderHostingPlans } from './js/products.js';
+        
+        // Initialize UI
+        initUI();
+        
+        // Load hosting plans from Firestore
+        const loadPlans = async () => {
+            const plans = await loadHostingPlans();
+            renderHostingPlans(plans, 'hostingPlansGrid');
+        };
+        
+        loadPlans();
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Domain Search (simulated)
+        const searchBtn = document.getElementById('searchDomainBtn');
+        const domainInput = document.getElementById('domainSearch');
+        const domainResult = document.getElementById('domainResult');
+        
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => {
+                const domain = domainInput.value.trim();
+                if (!domain) {
+                    showToast('Please enter a domain name', 'error');
+                    return;
+                }
+                
+                // Simulated domain availability check
+                const available = Math.random() > 0.5;
+                
+                if (available) {
+                    domainResult.innerHTML = `
+                        <i class="fas fa-check-circle"></i> 
+                        <strong>${domain}.com</strong> is available!
+                        <button class="btn-small" onclick="window.location.href='checkout.html'">Register Now</button>
+                    `;
+                } else {
+                    domainResult.innerHTML = `
+                        <i class="fas fa-times-circle"></i> 
+                        <strong>${domain}.com</strong> is already taken. Try a different name.
+                    `;
+                }
+                domainResult.style.display = 'block';
+            });
+        }
+        
+        // Update cart badge on auth change
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+        
+        updateCartBadge();
+    </script>
+</body>
+</html>

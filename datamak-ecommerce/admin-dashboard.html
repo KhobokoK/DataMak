@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administrative dashboard for DataMak Technologies">
+    <title>Admin Dashboard | DataMak Technologies</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="admin-dashboard.html" class="active-nav"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userNameDisplay">Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="admin-dashboard.html"><i class="fas fa-user-shield"></i> Admin Dashboard</a>
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+            <p>Manage products, users, orders, and hosting plans from one place.</p>
+        </div>
+    </section>
+
+    <section class="products-section admin-dashboard-section">
+        <div class="container">
+            <div class="admin-summary-grid">
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Users</span>
+                    <strong id="statTotalUsers">0</strong>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Products</span>
+                    <strong id="statTotalProducts">0</strong>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Orders</span>
+                    <strong id="statTotalOrders">0</strong>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Revenue</span>
+                    <strong id="statTotalRevenue">M 0</strong>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Pending Orders</span>
+                    <strong id="statPendingOrders">0</strong>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-label">Low Stock</span>
+                    <strong id="statLowStock">0</strong>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <h2>Admin Profile</h2>
+                        <p>Update your own admin name, phone number, and password from your profile page.</p>
+                    </div>
+                    <div class="admin-card-body">
+                        <a href="profile.html" class="btn-primary">
+                            <i class="fas fa-user-cog"></i> Open My Profile
+                        </a>
+                    </div>
+                </div>
+
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h2>Products</h2>
+                            <p>Live product records from Firestore.</p>
+                        </div>
+                        <div class="admin-actions-row">
+                            <button id="addProductBtn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                            <button id="refreshProductsBtn" class="btn-small">
+                                <i class="fas fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Discount</th>
+                                    <th>Stock</th>
+                                    <th>Featured</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsTable">
+                                <tr><td colspan="7" class="text-center">Loading products...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h2>Customer Notifications</h2>
+                            <p>Broadcast sales campaigns and promotional alerts to registered customers.</p>
+                        </div>
+                        <div class="admin-actions-row">
+                            <button id="refreshNotificationsBtn" class="btn-small">
+                                <i class="fas fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-card-body">
+                        <form id="adminNotificationForm" class="admin-notification-form">
+                            <div class="admin-form-grid">
+                                <div class="admin-form-field">
+                                    <label for="notificationTitle">Title</label>
+                                    <input id="notificationTitle" name="notificationTitle" type="text" placeholder="Weekend Laptop Sale" required>
+                                </div>
+                                <div class="admin-form-field">
+                                    <label for="notificationType">Type</label>
+                                    <select id="notificationType" name="notificationType">
+                                        <option value="sale">Sale</option>
+                                        <option value="general">General</option>
+                                    </select>
+                                </div>
+                                <div class="admin-form-field">
+                                    <label for="notificationCtaLabel">CTA Label</label>
+                                    <input id="notificationCtaLabel" name="notificationCtaLabel" type="text" placeholder="Shop now">
+                                </div>
+                                <div class="admin-form-field">
+                                    <label for="notificationCtaUrl">CTA URL</label>
+                                    <input id="notificationCtaUrl" name="notificationCtaUrl" type="text" placeholder="products.html">
+                                </div>
+                                <div class="admin-form-field full-width">
+                                    <label for="notificationMessage">Message</label>
+                                    <textarea id="notificationMessage" name="notificationMessage" rows="4" placeholder="Save up to 20% on selected laptops this week only." required></textarea>
+                                </div>
+                            </div>
+                            <div class="admin-notification-actions">
+                                <button type="submit" id="sendNotificationBtn" class="btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send To Customers
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="admin-notification-list-block">
+                            <div class="admin-notification-list-header">
+                                <h3>Recent Broadcasts</h3>
+                                <p>Deactivate old messages when promotions end.</p>
+                            </div>
+                            <div id="adminNotificationsList" class="admin-notification-list">
+                                <p class="admin-empty-state">Loading notifications...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h2>Users</h2>
+                            <p>View customer details, order history, balances, and account access.</p>
+                        </div>
+                        <div class="admin-actions-row">
+                            <button id="refreshUsersBtn" class="btn-small">
+                                <i class="fas fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>District</th>
+                                    <th>Balance</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTable">
+                                <tr><td colspan="8" class="text-center">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h2>Orders</h2>
+                            <p>Track every customer order and move it through the delivery pipeline.</p>
+                        </div>
+                        <div class="admin-actions-row">
+                            <button id="refreshOrdersBtn" class="btn-small">
+                                <i class="fas fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersTable">
+                                <tr><td colspan="6" class="text-center">Loading orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-section-card">
+                    <div class="admin-section-heading">
+                        <h2>Hosting Plans</h2>
+                        <p>Review live hosting packages currently visible on the storefront.</p>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Storage</th>
+                                    <th>Bandwidth</th>
+                                    <th>Domains</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminHostingTable">
+                                <tr><td colspan="6" class="text-center">Loading hosting plans...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Administrative access for managing the live ecommerce storefront.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies. Admin panel.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <style>
+        .admin-dashboard-section {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+        }
+
+        .admin-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .admin-stat-card,
+        .admin-section-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-stat-card {
+            padding: var(--spacing-md);
+        }
+
+        .admin-stat-label {
+            display: block;
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .admin-stat-card strong {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .admin-panel {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .admin-section-card {
+            overflow: hidden;
+        }
+
+        .admin-section-heading {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .admin-section-heading h2 {
+            margin-bottom: 4px;
+            font-size: 1.2rem;
+        }
+
+        .admin-section-heading p {
+            margin: 0;
+            color: var(--gray);
+        }
+
+        .admin-card-body {
+            padding: var(--spacing-md);
+        }
+
+        .admin-actions-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .admin-table .btn-small {
+            margin-right: 8px;
+            margin-bottom: 6px;
+        }
+
+        .btn-danger {
+            background: #dc2626 !important;
+            color: white !important;
+        }
+
+        .badge,
+        .role-badge,
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .badge.success,
+        .status-badge.delivered,
+        .status-badge.active,
+        .role-badge.admin {
+            background: rgba(34, 197, 94, 0.14);
+            color: #166534;
+        }
+
+        .badge.danger,
+        .status-badge.cancelled {
+            background: rgba(239, 68, 68, 0.14);
+            color: #b91c1c;
+        }
+
+        .status-badge.pending {
+            background: rgba(245, 158, 11, 0.16);
+            color: #b45309;
+        }
+
+        .status-badge.processing,
+        .status-badge.shipped,
+        .role-badge.customer {
+            background: rgba(37, 99, 235, 0.14);
+            color: #1d4ed8;
+        }
+
+        .status-badge.out_for_delivery {
+            background: rgba(14, 165, 233, 0.16);
+            color: #0369a1;
+        }
+
+        .role-select,
+        .order-status-select {
+            min-width: 130px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #cbd5e1;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .price-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .price-stack small {
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .admin-notification-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .admin-form-field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .admin-form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .admin-form-field label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .admin-form-field input,
+        .admin-form-field select,
+        .admin-form-field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font: inherit;
+        }
+
+        .admin-notification-actions {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .admin-notification-list-block {
+            margin-top: 28px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+        }
+
+        .admin-notification-list-header {
+            margin-bottom: 16px;
+        }
+
+        .admin-notification-list-header h3 {
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .admin-notification-list-header p {
+            margin: 0;
+            color: var(--gray);
+        }
+
+        .admin-notification-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .admin-notification-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .admin-notification-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .admin-notification-top h4 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .admin-notification-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .admin-notification-item p {
+            margin: 0 0 12px;
+        }
+
+        .admin-notification-item .btn-small {
+            margin-right: 8px;
+            margin-bottom: 0;
+        }
+
+        .admin-empty-state {
+            color: var(--gray);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/admin.js"></script>
+
+    <script type="module">
+        import { initUI, updateCartBadge } from './js/ui.js';
+        import { onAuthStateChange } from './js/auth.js';
+        import {
+            checkAdminAccess,
+            initializeAdminDashboard,
+            renderDashboardStats,
+            renderAdminNotificationsList,
+            renderAdminProductsTable,
+            renderAdminUsersTable,
+            renderAdminOrdersTable,
+            renderAdminHostingTable
+        } from './js/admin.js';
+
+        initUI();
+
+        const hasAccess = await checkAdminAccess();
+        if (hasAccess) {
+            await Promise.all([
+                renderDashboardStats(),
+                renderAdminNotificationsList(),
+                renderAdminProductsTable(),
+                renderAdminUsersTable(),
+                renderAdminOrdersTable(),
+                renderAdminHostingTable()
+            ]);
+            initializeAdminDashboard();
+        }
+
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+
+        updateCartBadge();
+    </script>
+</body>
+</html>

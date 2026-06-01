@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View product details and specifications at DataMak Technologies">
+    <title>Product Details | DataMak Technologies</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html" class="active-nav"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userNameDisplay">Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-box-open"></i> Product Details</h1>
+            <p>Review specifications, pricing, and availability before ordering.</p>
+        </div>
+    </section>
+
+    <section class="product-details-section">
+        <div class="container">
+            <div id="productDetailsContainer">
+                <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading product details...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <style>
+        .product-price-stack {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .product-price-old {
+            color: var(--gray);
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        .product-specs-card {
+            margin-top: var(--spacing-lg);
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-specs-card h3 {
+            margin-bottom: var(--spacing-md);
+            color: var(--primary);
+        }
+
+        .product-specs-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-row span {
+            color: var(--gray);
+        }
+
+        .spec-row strong {
+            text-align: right;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .spec-row {
+                flex-direction: column;
+            }
+
+            .spec-row strong {
+                text-align: left;
+            }
+        }
+    </style>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/products.js"></script>
+    <script type="module" src="js/cart.js"></script>
+
+    <script type="module">
+        import { initUI, updateCartBadge } from './js/ui.js';
+        import { initProductDetailsPage } from './js/products.js';
+        import { onAuthStateChange } from './js/auth.js';
+
+        initUI();
+        await initProductDetailsPage();
+
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+
+        updateCartBadge();
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // PUBLIC COLLECTIONS - Anyone can read, authenticated users can write
+    match /products/{product=**} {
+      allow read: if true;
+      allow create, update, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    match /hostingPlans/{plan=**} {
+      allow read: if true;
+      allow create, update, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    match /testimonials/{testimonial=**} {
+      allow read: if true;
+      allow create, update, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    match /categories/{category=**} {
+      allow read: if true;
+      allow create, update, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    // USERS - Can only read/write their own document
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      allow read: if request.auth.uid != null && isAdmin();
+    }
+    
+    // CARTS - User can only access their own cart
+    match /carts/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      allow delete: if request.auth.uid == userId;
+    }
+    
+    // ORDERS - Users manage their own orders, admins can manage all orders
+    match /orders/{orderId} {
+      allow read, update, delete: if request.auth.uid == resource.data.userId;
+      allow create: if request.auth.uid != null;
+      allow read, update, delete: if request.auth.uid != null && isAdmin();
+    }
+
+    // NOTIFICATIONS - Authenticated customers can read, admins can manage
+    match /notifications/{notificationId} {
+      allow read: if request.auth.uid != null;
+      allow create, update, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    // SUBSCRIBERS - Anyone can create (subscribe), admin can read
+    match /subscribers/{subscriber=**} {
+      allow create: if true;
+      allow read, delete: if request.auth.uid != null && isAdmin();
+    }
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

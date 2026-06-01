@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact DataMak Technologies for ICT solutions, hosting, and support in Lesotho">
+    <title>Contact Us | DataMak Technologies - Lesotho</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html" class="active-nav"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart 
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i> 
+                            <span id="userNameDisplay">Account</span> 
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-headset"></i> Contact Us</h1>
+            <p>We're here to help! Reach out to our team for any inquiries</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info-panel">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>DataMak Technologies HQ</p>
+                        <p>25 Kingsway Road</p>
+                        <p>Maseru, Lesotho</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Call Us</h3>
+                        <p>Sales: +266 2222 1234</p>
+                        <p>Support: +266 2222 5678</p>
+                        <p>Fax: +266 2222 9999</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p>Sales: sales@datamak.co.ls</p>
+                        <p>Support: support@datamak.co.ls</p>
+                        <p>Billing: billing@datamak.co.ls</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+                        <p>Saturday: 9:00 AM - 1:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                    
+                    <div class="social-card">
+                        <h3>Follow Us</h3>
+                        <div class="social-links large">
+                            <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-panel">
+                    <div class="form-card">
+                        <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name"><i class="fas fa-user"></i> Full Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+                                    <input type="email" id="contactEmail" name="contactEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject"><i class="fas fa-tag"></i> Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="Sales Inquiry">Sales Inquiry</option>
+                                    <option value="Technical Support">Technical Support</option>
+                                    <option value="Hosting Support">Hosting Support</option>
+                                    <option value="Billing Question">Billing Question</option>
+                                    <option value="Partnership">Partnership Opportunity</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message"><i class="fas fa-comment"></i> Message *</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Please provide details about your inquiry..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-card">
+                <h3><i class="fas fa-map"></i> Find Us in Maseru</h3>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14153.422392635195!2d27.4667!3d-29.3167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1eefb8d7a4f5e8b7%3A0x8b5e2f7a9c3d4e5f!2sMaseru%2C%20Lesotho!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 16px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p>Quick answers to common questions</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>Do you deliver across Lesotho?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We deliver to all districts including Maseru, Leribe, Mafeteng, Mohale's Hoek, Quthing, Qacha's Nek, Mokhotlong, Thaba-Tseka, and Butha-Buthe.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>What payment methods do you accept?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept Credit/Debit Cards, MoneyGram, Bank Transfer, and Cash on Delivery.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>Do you offer warranties on products?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All our products come with a standard manufacturer warranty. Extended warranty options are available for select items.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-chevron-right"></i>
+                        <h4>How do I get support for my hosting account?</h4>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can contact our hosting support team via email at support@datamak.co.ls or call +266 2222 5678.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Warranty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 8am - 5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies — All prices in <strong>Lesotho Loti (M)</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Contact Page Styles -->
+    <style>
+        .contact-section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-normal);
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .info-card h3 {
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+        }
+
+        .info-card p {
+            color: var(--gray);
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .social-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            text-align: center;
+            color: white;
+        }
+
+        .social-card h3 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .social-links.large {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-links.large a {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            justify-content: center;
+        }
+
+        .contact-form-panel .form-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-form-panel .form-card h3 {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .map-section {
+            padding-bottom: var(--spacing-xl);
+        }
+
+        .map-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-card h3 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .faq-section {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-light);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: var(--spacing-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-question i {
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
+            color: var(--gray);
+            border-top: 1px solid var(--bg-light);
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info-panel {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-info-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+
+    <script type="module">
+        import { initUI, showToast, showGlobalLoader, hideGlobalLoader } from './js/ui.js';
+        import { onAuthStateChange, getCurrentUser } from './js/auth.js';
+        import { updateCartBadge } from './js/ui.js';
+        import { db, collections, addDoc, Timestamp } from './js/firebase-config.js';
+        
+        // Initialize UI
+        initUI();
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Auto-fill form for logged-in users
+        const autoFillForm = async () => {
+            const user = await getCurrentUser();
+            if (user) {
+                const nameInput = document.getElementById('name');
+                const emailInput = document.getElementById('contactEmail');
+                const phoneInput = document.getElementById('phone');
+                
+                if (nameInput && user.firstName && user.lastName) {
+                    nameInput.value = `${user.firstName} ${user.lastName}`;
+                }
+                if (emailInput && user.email) {
+                    emailInput.value = user.email;
+                }
+                if (phoneInput && user.phone) {
+                    phoneInput.value = user.phone;
+                }
+            }
+        };
+        
+        autoFillForm();
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                
+                if (!name || !email || !subject || !message) {
+                    showToast('Please fill in all required fields', 'error');
+                    return;
+                }
+                
+                showGlobalLoader();
+                
+                try {
+                    // Save to Firestore contacts collection
+                    const contactRef = collection(db, 'contacts');
+                    await addDoc(contactRef, {
+                        name: name,
+                        email: email,
+                        phone: phone || '',
+                        subject: subject,
+                        message: message,
+                        status: 'unread',
+                        createdAt: Timestamp.now()
+                    });
+                    
+                    hideGlobalLoader();
+                    showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+                    contactForm.reset();
+                    autoFillForm(); // Re-populate if user was logged in
+                    
+                } catch (error) {
+                    hideGlobalLoader();
+                    console.error('Error sending message:', error);
+                    showToast('Error sending message. Please try again later.', 'error');
+                }
+            });
+        }
+        
+        // Update cart badge on auth change
+        onAuthStateChange(() => {
+            updateCartBadge();
+        });
+        
+        // Update cart badge initially
+        updateCartBadge();
+    </script>
+</body>
+</html>

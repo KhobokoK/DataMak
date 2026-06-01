@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your shopping cart at DataMak Technologies">
+    <title>Shopping Cart | DataMak Technologies - Lesotho</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme-dark.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/datamak-logo.png" alt="DataMak logo">
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-laptop-code"></i> Shop</a></li>
+                <li><a href="hosting.html"><i class="fas fa-cloud-upload-alt"></i> Hosting</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-headset"></i> Contact</a></li>
+                <li class="nav-cart">
+                    <a href="cart.html" class="active-nav">
+                        <i class="fas fa-shopping-cart"></i> Cart 
+                        <span id="cartCountBadge" class="cart-badge">0</span>
+                    </a>
+                </li>
+                <li class="nav-auth" id="authLinks">
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn-outline-small"><i class="fas fa-user-plus"></i> Sign Up</a>
+                </li>
+                <li class="nav-user" id="userDropdown" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-user-circle"></i> 
+                            <span id="userNameDisplay">Account</span> 
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="profile.html"><i class="fas fa-id-card"></i> My Profile</a>
+                            <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+                            <a href="#" id="logoutBtnNav"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items Container -->
+                <div class="cart-items-container">
+                    <div id="cartContainer">
+                        <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading cart...</div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="cart-summary-container">
+                    <div id="cartSummary">
+                        <div class="loader-wrapper"><i class="fas fa-spinner fa-pulse"></i> Loading summary...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-microchip"></i> DataMak Technologies</h4>
+                <p>Empowering Lesotho's digital economy with cutting-edge ICT solutions, hosting, and enterprise networking.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                    <li><a href="hosting.html"><i class="fas fa-chevron-right"></i> Hosting Plans</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Warranty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</li>
+                    <li><i class="fas fa-phone-alt"></i> +266 2222 1234</li>
+                    <li><i class="fas fa-envelope"></i> sales@datamak.co.ls</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 8am - 5pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DataMak Technologies — All prices in <strong>Lesotho Loti (M)</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Add Cart Styles -->
+    <style>
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .cart-items-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-notice {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            font-size: 0.92rem;
+        }
+
+        .cart-notice i {
+            margin-top: 2px;
+        }
+
+        .cart-notice strong,
+        .cart-notice span {
+            display: block;
+        }
+
+        .guest-notice {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .admin-notice {
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .cart-summary-container {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .cart-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1.5fr 1fr 0.5fr;
+            gap: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--bg-light);
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1.5fr 1fr 0.5fr;
+            gap: var(--spacing-md);
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .cart-item-product {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .cart-item-product img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+
+        .cart-item-product h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-stock-note {
+            font-size: 0.82rem;
+            color: var(--gray);
+        }
+
+        .cart-stock-note.out {
+            color: var(--danger);
+        }
+
+        .cart-item-price,
+        .cart-item-total {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item-quantity button {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .cart-item-quantity button:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .cart-item-quantity input {
+            width: 50px;
+            text-align: center;
+            padding: 6px;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-sm);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .remove-btn:hover {
+            color: var(--danger);
+            transform: scale(1.1);
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .summary-card h3 {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-xs) 0;
+            color: var(--dark);
+        }
+
+        .total-row {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border-top: 2px solid var(--bg-light);
+            margin-top: var(--spacing-sm);
+            padding-top: var(--spacing-sm);
+        }
+
+        .free-shipping-badge {
+            background: #22C55E20;
+            color: var(--success);
+            padding: var(--spacing-xs);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            margin: var(--spacing-sm) 0;
+            font-size: 0.85rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: var(--spacing-md);
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: var(--spacing-sm);
+        }
+
+        .disabled-link {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-2xl) var(--spacing-md);
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .empty-cart h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        @media (max-width: 992px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-header {
+                display: none;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+                padding: var(--spacing-md);
+                border: 1px solid var(--bg-light);
+                border-radius: var(--radius-md);
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .cart-item-product {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-price,
+            .cart-item-quantity,
+            .cart-item-total,
+            .cart-item-remove {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .cart-item-price::before {
+                content: "Price:";
+                font-weight: 600;
+            }
+            
+            .cart-item-quantity::before {
+                content: "Quantity:";
+                font-weight: 600;
+            }
+            
+            .cart-item-total::before {
+                content: "Total:";
+                font-weight: 600;
+            }
+        }
+    </style>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/cart.js"></script>
+
+    <script type="module">
+        import { initUI, updateCartBadge } from './js/ui.js';
+        import { renderCartPage } from './js/cart.js';
+        import { onAuthStateChange } from './js/auth.js';
+        
+        // Initialize UI
+        initUI();
+        
+        // Render cart page
+        renderCartPage();
+        
+        // Update cart badge on auth change
+        onAuthStateChange(() => {
+            updateCartBadge();
+            renderCartPage();
+        });
+    </script>
+</body>
+</html>

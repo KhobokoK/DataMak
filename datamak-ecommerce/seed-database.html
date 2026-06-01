@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataMak Firestore Seeder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 24px;
+            color: #0f172a;
+        }
+
+        .shell {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 60%, #f8fafc 100%);
+            padding: 32px;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #475569;
+            max-width: 680px;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            padding: 24px;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+
+        .status-box {
+            display: grid;
+            gap: 10px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .status-pill {
+            font-weight: 700;
+        }
+
+        .ok {
+            color: #166534;
+        }
+
+        .warn {
+            color: #b45309;
+        }
+
+        .bad {
+            color: #b91c1c;
+        }
+
+        .muted {
+            color: #64748b;
+        }
+
+        .summary-list,
+        .note-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .summary-item,
+        .note-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        label {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.98rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 18px rgba(15, 23, 42, 0.14);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            box-shadow: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .btn-light {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .auth-state {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .log-box {
+            margin: 0 24px 24px;
+            border-radius: 16px;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            min-height: 220px;
+        }
+
+        .log-box h2 {
+            color: #f8fafc;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .log-lines {
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            line-height: 1.6;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .log-line {
+            margin-bottom: 6px;
+        }
+
+        .log-info {
+            color: #93c5fd;
+        }
+
+        .log-success {
+            color: #86efac;
+        }
+
+        .log-error {
+            color: #fca5a5;
+        }
+
+        @media (max-width: 780px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <section class="hero">
+            <h1>Firestore Seeder</h1>
+            <p>This tool signs in with your Firebase account, checks whether that account is an admin, and then writes the real product and hosting records that point to the images already inside your local <code>images</code> folder.</p>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Connection Status</h2>
+                <div class="status-box">
+                    <div class="status-row"><span>Firebase App</span><span id="firebaseStatus" class="status-pill muted">Checking...</span></div>
+                    <div class="status-row"><span>Firestore Read Access</span><span id="firestoreStatus" class="status-pill muted">Checking...</span></div>
+                    <div class="status-row"><span>Authentication</span><span id="authStatus" class="status-pill muted">Waiting for sign-in</span></div>
+                    <div class="status-row"><span>Seeder Ready</span><span id="readyStatus" class="status-pill muted">Waiting</span></div>
+                </div>
+
+                <h2 style="margin-top: 18px;">What Will Be Seeded</h2>
+                <div class="summary-list" id="catalogSummary"></div>
+
+                <h2 style="margin-top: 18px;">Important Notes</h2>
+                <div class="note-list">
+                    <div class="note-item">Your Firestore rules only allow admins to create or update products, hosting plans, and testimonials.</div>
+                    <div class="note-item">This seeder uses stable document IDs, so running it again updates records instead of creating duplicates.</div>
+                    <div class="note-item">Product image paths are stored as local site paths like <code>images/computers/...</code>, so they work with this project directly.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Admin Login</h2>
+                <form id="loginForm">
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" type="email" placeholder="admin@example.com" required>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input id="password" type="password" placeholder="Your password" required>
+                    </div>
+                    <button type="submit" class="btn-secondary" id="loginBtn">Sign In as Admin</button>
+                </form>
+
+                <div id="authStateBox" class="auth-state" style="display: none;"></div>
+
+                <div class="actions">
+                    <button id="promoteBtn" class="btn-secondary" type="button" disabled>Make This Account Admin</button>
+                    <button id="seedBtn" class="btn-primary" disabled>Seed / Update Firestore</button>
+                    <button id="logoutBtn" class="btn-light" type="button" disabled>Sign Out</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="log-box">
+            <h2>Seeder Log</h2>
+            <div id="log" class="log-lines"></div>
+        </section>
+    </div>
+
+    <script type="module">
+        import { app, db, collection, getDocs, query, limit } from './js/firebase-config.js';
+        import { loginUser, logoutUser, onAuthStateChange, getCurrentUser, promoteCurrentUserToAdmin } from './js/auth.js';
+        import { seedDatabase, seedCatalogSummary } from './js/seed-data.js';
+
+        const firebaseStatusEl = document.getElementById('firebaseStatus');
+        const firestoreStatusEl = document.getElementById('firestoreStatus');
+        const authStatusEl = document.getElementById('authStatus');
+        const readyStatusEl = document.getElementById('readyStatus');
+        const catalogSummaryEl = document.getElementById('catalogSummary');
+        const authStateBoxEl = document.getElementById('authStateBox');
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const promoteBtn = document.getElementById('promoteBtn');
+        const seedBtn = document.getElementById('seedBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logEl = document.getElementById('log');
+
+        let firestoreReadable = false;
+        let adminAuthenticated = false;
+        let currentAdmin = null;
+
+        function addLog(message, type = 'info') {
+            const item = document.createElement('div');
+            item.className = `log-line log-${type}`;
+            item.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logEl.appendChild(item);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function setStatus(element, text, className) {
+            element.textContent = text;
+            element.className = `status-pill ${className}`;
+        }
+
+        function renderCatalogSummary() {
+            catalogSummaryEl.innerHTML = `
+                <div class="summary-item">Products: <strong>${seedCatalogSummary.products}</strong></div>
+                <div class="summary-item">Hosting plans: <strong>${seedCatalogSummary.hostingPlans}</strong></div>
+                <div class="summary-item">Testimonials: <strong>${seedCatalogSummary.testimonials}</strong></div>
+                <div class="summary-item">Categories: <strong>${seedCatalogSummary.categories}</strong></div>
+            `;
+        }
+
+        function refreshReadyState() {
+            const ready = firestoreReadable && adminAuthenticated;
+
+            if (ready) {
+                setStatus(readyStatusEl, 'Ready to seed', 'ok');
+            } else if (!firestoreReadable) {
+                setStatus(readyStatusEl, 'Firestore read failed', 'bad');
+            } else {
+                setStatus(readyStatusEl, 'Admin sign-in required', 'warn');
+            }
+
+            seedBtn.disabled = !ready;
+            promoteBtn.disabled = !currentAdmin || adminAuthenticated;
+            logoutBtn.disabled = !currentAdmin;
+        }
+
+        async function checkFirebaseApp() {
+            if (app) {
+                setStatus(firebaseStatusEl, 'Connected', 'ok');
+                addLog('Firebase app initialized.', 'success');
+            } else {
+                setStatus(firebaseStatusEl, 'Not initialized', 'bad');
+                addLog('Firebase app is not initialized.', 'error');
+            }
+        }
+
+        async function checkFirestoreRead() {
+            try {
+                await getDocs(query(collection(db, 'products'), limit(1)));
+                firestoreReadable = true;
+                setStatus(firestoreStatusEl, 'Readable', 'ok');
+                addLog('Firestore read test passed.', 'success');
+            } catch (error) {
+                firestoreReadable = false;
+                setStatus(firestoreStatusEl, 'Read failed', 'bad');
+                addLog(`Firestore read test failed: ${error.message}`, 'error');
+            }
+
+            refreshReadyState();
+        }
+
+        function renderAuthState(state) {
+            if (state.isAuthenticated && state.user) {
+                currentAdmin = state.user;
+                adminAuthenticated = state.user.role === 'admin';
+
+                authStateBoxEl.style.display = 'block';
+                authStateBoxEl.innerHTML = `
+                    Signed in as <strong>${state.user.email}</strong><br>
+                    Role: <strong>${state.user.role || 'unknown'}</strong>
+                `;
+
+                if (adminAuthenticated) {
+                    setStatus(authStatusEl, 'Admin authenticated', 'ok');
+                    addLog(`Admin authenticated: ${state.user.email}`, 'success');
+                } else {
+                    setStatus(authStatusEl, 'Signed in but not admin', 'warn');
+                    addLog(`User ${state.user.email} is signed in, but the Firestore role is not admin. Click "Make This Account Admin" to bootstrap admin access for this setup.`, 'info');
+                }
+            } else {
+                currentAdmin = null;
+                adminAuthenticated = false;
+                authStateBoxEl.style.display = 'none';
+                setStatus(authStatusEl, 'Not signed in', 'warn');
+            }
+
+            refreshReadyState();
+        }
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            loginBtn.disabled = true;
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            addLog(`Signing in as ${email}...`, 'info');
+
+            const result = await loginUser(email, password);
+
+            if (result.success) {
+                addLog('Sign-in successful.', 'success');
+            } else {
+                addLog(`Sign-in failed: ${result.message}`, 'error');
+            }
+
+            loginBtn.disabled = false;
+        });
+
+        promoteBtn.addEventListener('click', async () => {
+            promoteBtn.disabled = true;
+            addLog('Promoting the current account to admin...', 'info');
+
+            const result = await promoteCurrentUserToAdmin();
+
+            if (result.success) {
+                addLog(result.message, 'success');
+                const refreshedUser = await getCurrentUser();
+                renderAuthState({
+                    isAuthenticated: !!refreshedUser,
+                    user: refreshedUser
+                });
+            } else {
+                addLog(result.message, 'error');
+                refreshReadyState();
+            }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            const result = await logoutUser();
+            if (result.success) {
+                addLog('Signed out.', 'info');
+            } else {
+                addLog(`Sign-out failed: ${result.message}`, 'error');
+            }
+        });
+
+        seedBtn.addEventListener('click', async () => {
+            seedBtn.disabled = true;
+            addLog('Starting Firestore upsert for products, hosting plans, testimonials, and categories...', 'info');
+
+            const result = await seedDatabase();
+
+            if (result.success) {
+                addLog(`Products written: ${result.counts.products}`, 'success');
+                addLog(`Hosting plans written: ${result.counts.hostingPlans}`, 'success');
+                addLog(`Testimonials written: ${result.counts.testimonials}`, 'success');
+                addLog(`Categories written: ${result.counts.categories}`, 'success');
+                addLog('Database seeding completed. Refresh the storefront pages to see live records.', 'success');
+            } else {
+                addLog(`Seeding failed: ${result.error}`, 'error');
+            }
+
+            refreshReadyState();
+        });
+
+        onAuthStateChange((state) => {
+            renderAuthState(state);
+        });
+
+        renderCatalogSummary();
+        await checkFirebaseApp();
+        await checkFirestoreRead();
+        addLog('Seeder is ready. Sign in with an admin account to write records.', 'info');
+    </script>
+</body>
+</html>
